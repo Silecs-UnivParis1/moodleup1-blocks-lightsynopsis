@@ -140,13 +140,14 @@ class reporting
         return $res;
     }
 
-
+    /**
+     * @return string HTML
+     */
     public function get_table_rattachements() {
 
         $rofpathid = up1_meta_get_text($this->course->id, 'rofpathid');
         if ($rofpathid == '') {
-            echo "<p>Aucun rattachement ROF pour cet espace de cours.</p>";
-            return true;
+            return "<p>Aucun rattachement ROF pour cet espace de cours.</p>";
         }
         $pathids = explode(';', $rofpathid);
         $res = '';
