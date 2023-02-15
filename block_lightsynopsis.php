@@ -27,7 +27,7 @@ class block_lightsynopsis extends block_base
         $avalider = up1_meta_get_text($course->id, 'up1avalider', false);
         $datevalid = up1_meta_get_text($course->id, 'datevalid', false);
         $cdate = usergetdate($course->startdate);
-        $dispdate = sprintf('Créé le %d/%d/%d %s', $cdate['mday'], $cdate['mon'], $cdate['year'],
+        $dispdate = sprintf('Créé le %02d/%02d/%04d %s', $cdate['mday'], $cdate['mon'], $cdate['year'],
                 (($avalider == 1 && $datevalid == 0) ? " (en attente d'approbation)" : ''));
 
         $this->content =  new stdClass;
