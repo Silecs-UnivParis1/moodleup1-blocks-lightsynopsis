@@ -132,7 +132,7 @@ class reporting
         $approbateureff = up1_meta_get_user($this->course->id, 'approbateureffid', false);
         $adate = up1_meta_get_date($this->course->id, 'datevalid');
         if ($adate['datefr']) {
-            $res .= 'Approuvé par ' . $demandeur['name'] . ' le ' . $adate['datefr'] . "\n";
+            $res .= 'Approuvé par ' . $approbateureff['name'] . ' le ' . $adate['datefr'] . "\n";
         } else {
             $res .= "En attente d'approbation.";
         }
