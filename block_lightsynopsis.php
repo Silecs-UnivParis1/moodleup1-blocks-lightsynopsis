@@ -37,15 +37,13 @@ class block_lightsynopsis extends block_base
             . $this->br(up1_meta_get_list($course->id, 'up1mention', false, ' / ', true))
             . $this->br(up1_meta_get_list($course->id, 'up1niveau', false, ' / ', true))
             . $this->br('Enseignants : ' . $courseformatter->format_teachers($course, 'teachers', 3))
-            . $this->br($dispdate .' '.  $courseformatter->format_icons($course, 'icons'));
-        //$this->content->footer = 'Footer here...';
+            . $dispdate .' '.  $courseformatter->format_icons($course, 'icons');
 
         $syllabus = up1_meta_get_text($course->id, 'syl_elpcode', false);
         if ($syllabus != '') {
             $urlsyllabus = new moodle_url('/blocks/lightsynopsis/viewsyllabus.php', ['id' => $course->id]);
-            $this->content->text .= $OUTPUT->action_link($urlsyllabus, 'Syllabus', null, ['title' => 'Afficher le syllabus du cours']);
+            $this->content->text .= $OUTPUT->action_link($urlsyllabus, '<i class="fas fa-s"></i>', null, ['title' => 'Afficher le syllabus du cours', 'class' => 'action-icon']);
         }
-
         return $this->content;
   }
 
