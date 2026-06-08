@@ -12,14 +12,14 @@ defined('MOODLE_INTERNAL') || die();
 
 class block_lightsynopsis extends block_base
 {
-
     public function init() {
         $this->title = 'À propos de cet espace';
     }    
 
     public function get_content() {
+        global $OUTPUT;
         if ($this->content !== null) {
-        return $this->content;
+            return $this->content;
         }
 
         $format = course_get_format($this->page->course);
@@ -40,9 +40,14 @@ class block_lightsynopsis extends block_base
             . $this->br($dispdate .' '.  $courseformatter->format_icons($course, 'icons'));
         //$this->content->footer = 'Footer here...';
 
-    return $this->content;
-  }
+        $syllabus = up1_meta_get_text($course->id, 'syl_elpcode', false);
+        if ($syllabus != '') {
+            $urlsyllabus = new moodle_url('/blocks/lightsynopsis/viewsyllabus.php', ['id' => $course->id]);
+            $this->content->text .= $OUTPUT->action_link($urlsyllabus, 'Syllabus', null, ['title' => 'Afficher le syllabus du cours']);
+        }
 
+        return $this->content;
+  }
 
     /**
      * return the input string followed by a newline (<br />) if not empty, or empty string otherwise.
@@ -51,7 +56,7 @@ class block_lightsynopsis extends block_base
      */
     public function br($text) {
         if ($text) {
-            return $text . '<br />';
+            return $text . html_writer::empty_tag('br');
         } else {
             return '';
         }
@@ -72,10 +77,8 @@ class block_lightsynopsis extends block_base
     function has_config() {
         return false;
     }
-    
+
     function applicable_formats() {
         return ['course' => true, 'all' => false];
     }
-    
-
-} //class
+}
