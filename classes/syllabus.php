@@ -14,7 +14,7 @@ require_once($CFG->dirroot . '/local/up1_metadata/lib.php');
 class syllabus
 {
     private $course;
-    private $rofinfos = ['syl_elpcode' => 'Code Apogée', 'syl_elpintitule' => 'Intitulé matière',
+    private $rofinfos = ['syl_elpcode' => 'Code Apogée', 'syl_elpintitule' => 'Intitulé matière', 'up1langue' => 'langue d\'enseignement',
         'syl_ects' => 'Nombre d\'ECTS', 'syl_volumecm' => 'Volume horaire CM (en heures)', 'syl_volumetd' => 
         'Volume horaire TD (en heures)', 'syl_obligatoire' => 'Obligatoire', 'syl_reference' => 'Syllabus de référence pour cette matière'
     ];
